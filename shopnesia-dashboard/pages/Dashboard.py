@@ -1,0 +1,288 @@
+import streamlit as st
+import pandas as pd
+from utils.loader import load_data
+from utils.filter import apply_filters
+from utils.metrics import calculate_dashboard_metrics
+from utils.charts import (
+    create_revenue_trend_chart,
+    create_orders_by_category_chart,
+    create_return_rate_by_category_chart,
+    create_delivery_time_by_city_chart,
+    create_rating_distribution_chart,
+)
+
+# ─── Global CSS ──────────────────────────────────────────────────────────────
+st.html("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+html, body, [class*="css"] { font-family: 'Outfit', sans-serif; }
+
+/* ── Main title ── */
+.main-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #40916C;
+    text-align: center;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.5rem;
+}
+
+/* ── Sidebar filter heading ── */
+.filter-heading {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #2D6A4F;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 0.8rem;
+    margin-bottom: 0.15rem;
+}
+
+/* ── Sidebar divider ── */
+.sb-divider {
+    border: none;
+    border-top: 1px solid #E5E7EB;
+    margin: 0.6rem 0;
+}
+
+/* ── KPI card inside sidebar ── */
+.kpi-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.45rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+.kpi-icon { font-size: 1.2rem; flex-shrink: 0; }
+.kpi-info { display: flex; flex-direction: column; min-width: 0; }
+.kpi-label {
+    font-size: 0.62rem;
+    color: #6B7280;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+.kpi-value {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #1F2937;
+    white-space: nowrap;
+}
+
+/* ── Brand ── */
+.sidebar-brand {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #40916C;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-bottom: 0.2rem;
+}
+.sidebar-sub {
+    font-size: 0.65rem;
+    color: #6B7280;
+    text-align: center;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+/* ── Remove top padding from sidebar to align logo to the very top ── */
+[data-testid="stSidebarUserContent"] {
+    padding-top: 0.2rem !important;
+}
+
+/* ── Hide sidebar header containing collapse button ── */
+[data-testid="stSidebarHeader"] {
+    display: none !important;
+}
+
+/* ── Optimize main area padding to fit everything on one page ── */
+.main .block-container {
+    padding-top: 0rem !important;
+    padding-bottom: 0rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+}
+.stAppHeader { display: none !important; }
+[data-testid="stHeader"] { display: none !important; height: 0 !important; }
+[data-testid="stDecoration"] { display: none !important; }
+[data-testid="stMainBlockContainer"] { padding-top: 0rem !important; }
+.block-container { padding-top: 0rem !important; }
+section[data-testid="stMain"] { overflow-x: hidden !important; }
+
+/* ── Intro Box styling ── */
+.intro-box {
+    background-color: #F0FDF4;
+    border-left: 4px solid #40916C;
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+    margin-bottom: 0.5rem;
+    color: #1B4332;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+</style>
+""")
+
+# ─── Load data ───────────────────────────────────────────────────────────────
+df = load_data("data/shopnesia_clean1.csv")
+
+# ─── SIDEBAR ─────────────────────────────────────────────────────────────────
+with st.sidebar:
+    # ── Logo only (at the very top, no text below, compact size) ─────────────
+    try:
+        st.image("assets/logo.png", width=120)
+    except Exception:
+        pass
+    st.html('<hr class="sb-divider">')
+
+    if df is not None:
+        # ── FILTER SECTION ────────────────────────────────────────────────────
+        st.html('<p class="filter-heading">🔍 Filter Data</p>')
+
+        available_years  = sorted(df["year"].unique().tolist())
+        months_ordered   = ["Januari","Februari","Maret","April","Mei","Juni",
+                            "Juli","Agustus","September","Oktober","November","Desember"]
+        available_months = [m for m in months_ordered if m in df["month"].unique()]
+        available_cats   = sorted(df["product_category"].unique().tolist())
+        available_pays   = sorted(df["payment_method"].unique().tolist())
+
+        available_cities = sorted(df["customer_city"].unique().tolist())
+
+        # ── Tahun – pills ────────────────────────────────────────────────────
+        st.html('<p class="filter-heading">📅 Tahun</p>')
+        selected_years = st.pills(
+            label="Tahun",
+            options=available_years,
+            default=available_years,
+            selection_mode="multi",
+            label_visibility="collapsed",
+        )
+        if not selected_years:
+            selected_years = available_years
+
+        # ── Bulan – multiselect ───────────────────────────────────────────────
+        st.html('<p class="filter-heading">🗓️ Bulan</p>')
+        selected_months = st.multiselect(
+            label="Bulan",
+            options=available_months,
+            default=[],
+            placeholder="Semua Bulan",
+            label_visibility="collapsed",
+        )
+        if not selected_months:
+            selected_months = available_months
+
+        # ── Kota – multiselect ─────────────────────────────────────────────────
+        st.html('<p class="filter-heading">🏙️ Kota</p>')
+        selected_cities = st.multiselect(
+            label="Kota",
+            options=available_cities,
+            default=[],
+            placeholder="Semua Kota",
+            label_visibility="collapsed",
+            key="dash_city"
+        )
+        if not selected_cities:
+            selected_cities = available_cities
+
+        # ── Kategori – multiselect ─────────────────────────────────────────────
+        st.html('<p class="filter-heading">🏷️ Kategori</p>')
+        selected_cats = st.multiselect(
+            label="Kategori",
+            options=available_cats,
+            default=[],
+            placeholder="Semua Kategori",
+            label_visibility="collapsed",
+            key="dash_cat"
+        )
+        if not selected_cats:
+            selected_cats = available_cats
+
+        # ── Payment – multiselect ──────────────────────────────────────────────
+        st.html('<p class="filter-heading">💳 Payment</p>')
+        selected_pays = st.multiselect(
+            label="Payment",
+            options=available_pays,
+            default=[],
+            placeholder="Semua Payment",
+            label_visibility="collapsed",
+            key="dash_pay"
+        )
+        if not selected_pays:
+            selected_pays = available_pays
+
+        # ── Apply filters ────────────────────────────────────────────────────
+        filtered_df = apply_filters(
+            df,
+            selected_years=selected_years,
+            selected_months=selected_months,
+            selected_categories=selected_cats,
+            selected_payments=selected_pays,
+            selected_cities=selected_cities,
+        )
+
+        # ── KPI METRICS SECTION ───────────────────────────────────────────────
+        st.html('<hr class="sb-divider">')
+        st.html('<p class="filter-heading">📊 Key Metrics</p>')
+
+        if not filtered_df.empty:
+            m = calculate_dashboard_metrics(filtered_df)
+            kpis = [
+                ("💰", "Revenue",  m["revenue"]),
+                ("🛒", "Orders",   m["orders"]),
+                ("📦", "Quantity", m["quantity"]),
+                ("⭐", "Rating",   m["rating"]),
+                ("↩️", "Return",   m["return_rate"]),
+                ("🚚", "Delivery", m["delivery_time"]),
+            ]
+            for icon, label, value in kpis:
+                st.html(f"""
+                <div class="kpi-card">
+                    <span class="kpi-icon">{icon}</span>
+                    <div class="kpi-info">
+                        <span class="kpi-label">{label}</span>
+                        <span class="kpi-value">{value}</span>
+                    </div>
+                </div>""")
+        else:
+            st.warning("Tidak ada data untuk filter ini.")
+    else:
+        filtered_df = None
+
+# ─── MAIN CONTENT ────────────────────────────────────────────────────────────
+st.html('<div class="main-title">SHOPNESIA BUSINESS DASHBOARD</div>')
+
+# ─── Intro Box / Purpose Banner ──────────────────────────────────────────────
+st.html("""
+
+""")
+
+if df is None:
+    st.error("Gagal memuat data dari `data/shopnesia_clean1.csv`.")
+    st.stop()
+
+if filtered_df is None or filtered_df.empty:
+    st.warning("Tidak ada data yang cocok dengan filter yang dipilih.")
+    st.stop()
+
+# ── Row 1 : Category (1/3) & Revenue Trend (2/3) ─────────────────────────────
+col_r1_left, col_r1_right = st.columns([1, 2])
+with col_r1_left:
+    st.plotly_chart(create_orders_by_category_chart(filtered_df), width='stretch')
+with col_r1_right:
+    st.plotly_chart(create_revenue_trend_chart(filtered_df), width='stretch')
+
+# ── Row 2 : Payment (1/3), Seasonality (1/3) & Rating (1/3) ──────────────────
+col_r2_1, col_r2_2, col_r2_3 = st.columns(3)
+with col_r2_1:
+    st.plotly_chart(create_return_rate_by_category_chart(filtered_df), width='stretch')
+with col_r2_2:
+    st.plotly_chart(create_delivery_time_by_city_chart(filtered_df), width='stretch')
+with col_r2_3:
+    st.plotly_chart(create_rating_distribution_chart(filtered_df), width='stretch')
