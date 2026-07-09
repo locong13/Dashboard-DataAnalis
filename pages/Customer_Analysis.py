@@ -13,6 +13,36 @@ from utils.charts import (
 st.html("""
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
+
+/* ── True Glassmorphism Design System ── */
+[data-testid="stAppViewContainer"] {
+    background: linear-gradient(135deg, #EBF5FB 0%, #E8F8F5 100%) !important;
+}
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #F4FBF7 0%, #E8F5E9 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+/* ── KPI card inside sidebar ── */
+.kpi-card {
+    background: rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 0.95rem !important;
+    margin-bottom: 0.55rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.kpi-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.08) !important;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
 
 
@@ -49,17 +79,22 @@ html, body, [class*="css"] { font-family: 'Outfit', sans-serif; }
 }
 
 /* ── KPI cards for top row ── */
+/* ── KPI cards for top row ── */
 .customer-kpi-card {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(240, 253, 244, 0.35) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 14px;
-    padding: 1.2rem 1.6rem;
-    box-shadow: 0 8px 32px 0 rgba(64, 145, 108, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    margin-bottom: 1rem;
-    text-align: center;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: rgba(255, 255, 255, 0.5) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 14px !important;
+    padding: 1.2rem 1.6rem !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04) !important;
+    margin-bottom: 1rem !important;
+    text-align: center !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.customer-kpi-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.08) !important;
 }
 .customer-kpi-card:hover {
     transform: translateY(-2px);

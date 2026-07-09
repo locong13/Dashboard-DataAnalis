@@ -12,6 +12,36 @@ from utils.charts import (
 st.html("""
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
+
+/* ── True Glassmorphism Design System ── */
+[data-testid="stAppViewContainer"] {
+    background: linear-gradient(135deg, #EBF5FB 0%, #E8F8F5 100%) !important;
+}
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #F4FBF7 0%, #E8F5E9 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+/* ── KPI card inside sidebar ── */
+.kpi-card {
+    background: rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 0.95rem !important;
+    margin-bottom: 0.55rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.kpi-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.08) !important;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
 
 

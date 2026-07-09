@@ -14,6 +14,36 @@ from utils.charts import (
 # ─── Global CSS ──────────────────────────────────────────────────────────────
 st.html("""
 <style>
+
+/* ── True Glassmorphism Design System ── */
+[data-testid="stAppViewContainer"] {
+    background: linear-gradient(135deg, #EBF5FB 0%, #E8F8F5 100%) !important;
+}
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #F4FBF7 0%, #E8F5E9 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+/* ── KPI card inside sidebar ── */
+.kpi-card {
+    background: rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 0.95rem !important;
+    margin-bottom: 0.55rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.kpi-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.08) !important;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
 
 
@@ -134,19 +164,20 @@ html, body, [class*="css"] { font-family: 'Outfit', sans-serif; }
 section[data-testid="stMain"] { overflow-x: hidden !important; }
 
 /* ── Intro Box styling ── */
+/* ── Intro Box styling ── */
 .intro-box {
-    background: linear-gradient(135deg, rgba(240, 253, 244, 0.8) 0%, rgba(255, 255, 255, 0.55) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-left: 5px solid #40916C;
-    border-radius: 12px;
-    padding: 0.8rem 1.2rem;
-    margin-bottom: 1rem;
-    color: #1B4332;
-    font-size: 0.88rem;
-    line-height: 1.5;
-    box-shadow: 0 8px 32px 0 rgba(45, 106, 79, 0.04);
+    background: rgba(255, 255, 255, 0.55) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-left: 5px solid #40916C !important;
+    border-radius: 12px !important;
+    padding: 0.9rem 1.3rem !important;
+    margin-bottom: 1.2rem !important;
+    color: #1B4332 !important;
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    box-shadow: 0 8px 32px 0 rgba(45, 106, 79, 0.05) !important;
 }
 
 
