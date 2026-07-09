@@ -52,15 +52,22 @@ html, body, [class*="css"] { font-family: 'Outfit', sans-serif; }
 
 /* ── KPI card inside sidebar ── */
 .kpi-card {
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    border-radius: 8px;
-    padding: 0.65rem 0.9rem;
-    margin-bottom: 0.45rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(240, 253, 244, 0.4) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    margin-bottom: 0.5rem;
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    box-shadow: 0 4px 15px 0 rgba(45, 106, 79, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px 0 rgba(45, 106, 79, 0.07);
 }
 .kpi-icon {
     font-size: 1.3rem;
@@ -128,14 +135,18 @@ section[data-testid="stMain"] { overflow-x: hidden !important; }
 
 /* ── Intro Box styling ── */
 .intro-box {
-    background-color: #F0FDF4;
-    border-left: 4px solid #40916C;
-    border-radius: 8px;
-    padding: 0.4rem 0.8rem;
-    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, rgba(240, 253, 244, 0.8) 0%, rgba(255, 255, 255, 0.55) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-left: 5px solid #40916C;
+    border-radius: 12px;
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 1rem;
     color: #1B4332;
-    font-size: 0.85rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    box-shadow: 0 8px 32px 0 rgba(45, 106, 79, 0.04);
 }
 
 

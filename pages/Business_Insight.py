@@ -51,15 +51,19 @@ html, body, [class*="css"] { font-family: 'Outfit', sans-serif; }
 
 /* ── Metric Box Styling ── */
 .insight-card {
-    background-color: #FFFFFF;
-    border-left: 5px solid #40916C;
-    border-radius: 8px;
-    padding: 1rem 1.5rem;
-    margin-bottom: 1rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
-    border-top: 1px solid #F3F4F6;
-    border-right: 1px solid #F3F4F6;
-    border-bottom: 1px solid #F3F4F6;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-left: 5px solid var(--accent-color, #40916C);
+    border-radius: 12px;
+    padding: 1.2rem 1.6rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.insight-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.08);
 }
 .insight-label {
     font-size: 0.75rem;
@@ -82,15 +86,20 @@ html, body, [class*="css"] { font-family: 'Outfit', sans-serif; }
 
 /* ── Recommendation Card ── */
 .reco-card {
-    background-color: #F3F4F6;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.06) 0%, rgba(255, 255, 255, 0.65) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
     border-left: 5px solid #8B5CF6;
-    border-radius: 8px;
-    padding: 1.2rem 1.5rem;
-    margin-top: 1rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
-    border-top: 1px solid #E5E7EB;
-    border-right: 1px solid #E5E7EB;
-    border-bottom: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 1.4rem 1.8rem;
+    margin-top: 1.2rem;
+    box-shadow: 0 8px 32px 0 rgba(139, 92, 246, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.reco-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px 0 rgba(139, 92, 246, 0.08);
 }
 .reco-title {
     font-size: 1rem;
@@ -133,15 +142,22 @@ section[data-testid="stMain"] { overflow-x: hidden !important; }
 
 /* ── KPI card inside sidebar ── */
 .kpi-card {
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    border-radius: 8px;
-    padding: 0.65rem 0.9rem;
-    margin-bottom: 0.45rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(240, 253, 244, 0.4) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    margin-bottom: 0.5rem;
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    box-shadow: 0 4px 15px 0 rgba(45, 106, 79, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px 0 rgba(45, 106, 79, 0.07);
 }
 .kpi-icon {
     font-size: 1.3rem;
@@ -218,7 +234,7 @@ with st.sidebar:
         st.markdown('<p class="filter-heading"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 6px; display: inline-block; color: #2D6A4F;"><path d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767-3.686 1.894.694-3.957-2.928-2.79 4.006-.57L8 3.583l1.737 3.514 4.007.57-2.928 2.79.694 3.957-3.686-1.894z"/></svg> Rating</p>', unsafe_allow_html=True)
         selected_ratings = st.multiselect(
             label="Rating",
-            options=["1 ⭐", "2 ⭐", "3 ⭐", "4 ⭐", "5 ⭐"],
+            options=["1 Bintang", "2 Bintang", "3 Bintang", "4 Bintang", "5 Bintang"],
             default=[],
             placeholder="Semua Rating",
             label_visibility="collapsed",
@@ -319,7 +335,7 @@ with st.sidebar:
 
 # ─── MAIN CONTENT ────────────────────────────────────────────────────────────
 st.html('<div class="main-title">BUSINESS INSIGHT REPORT</div>')
-st.html('<div class="main-subtitle">💡 Halaman ini menyajikan ringkasan analisis strategis tanpa grafik untuk pemahaman instan.</div>')
+st.html('<div class="main-subtitle">Halaman ini menyajikan ringkasan analisis strategis tanpa grafik untuk pemahaman instan.</div>')
 
 if df is None:
     st.error("Gagal memuat data dari `data/shopnesia_clean1.csv`.")
@@ -385,25 +401,25 @@ else:
 
 # 5. Average Rating
 avg_rating = filtered_df['rating'].mean() if not filtered_df.empty else 0
-rating_value = f"{avg_rating:.2f} ⭐"
+rating_value = f"{avg_rating:.2f}"
 
 # ─── DISPLAY CARDS (2-Column Grid) ───────────────────────────────────────────
 col1, col2 = st.columns(2)
 
 with col1:
     st.html(f"""
-    <div class="insight-card" style="border-left-color: #3A86FF;">
-        <div class="insight-label">📈 Revenue Trend</div>
+    <div class="insight-card" style="border-left-color: #3A86FF; background: linear-gradient(135deg, rgba(58, 134, 255, 0.08) 0%, rgba(255, 255, 255, 0.5) 100%);">
+        <div class="insight-label">Revenue Trend</div>
         <div class="insight-value">{growth_val}</div>
         <div class="insight-desc">{growth_desc}</div>
     </div>
-    <div class="insight-card" style="border-left-color: #38B000;">
-        <div class="insight-label">🏆 Kategori Terbaik</div>
+    <div class="insight-card" style="border-left-color: #38B000; background: linear-gradient(135deg, rgba(56, 176, 0, 0.08) 0%, rgba(255, 255, 255, 0.5) 100%);">
+        <div class="insight-label">Kategori Terbaik</div>
         <div class="insight-value">{top_cat}</div>
         <div class="insight-desc">Menyumbang pendapatan terbesar senilai <strong>{top_cat_rev_str}</strong>.</div>
     </div>
-    <div class="insight-card" style="border-left-color: #FF006E;">
-        <div class="insight-label">⚠️ Kategori Return Tertinggi</div>
+    <div class="insight-card" style="border-left-color: #FF006E; background: linear-gradient(135deg, rgba(255, 0, 110, 0.08) 0%, rgba(255, 255, 255, 0.5) 100%);">
+        <div class="insight-label">Kategori Return Tertinggi</div>
         <div class="insight-value">{worst_cat_value}</div>
         <div class="insight-desc">Kategori produk yang paling sering dikembalikan oleh pelanggan.</div>
     </div>
@@ -411,13 +427,13 @@ with col1:
 
 with col2:
     st.html(f"""
-    <div class="insight-card" style="border-left-color: #FFBE0B;">
-        <div class="insight-label">💳 Metode Pembayaran Terpopuler</div>
+    <div class="insight-card" style="border-left-color: #FFBE0B; background: linear-gradient(135deg, rgba(255, 190, 11, 0.08) 0%, rgba(255, 255, 255, 0.5) 100%);">
+        <div class="insight-label">Metode Pembayaran Terpopuler</div>
         <div class="insight-value">{top_pay_value}</div>
         <div class="insight-desc">Metode transaksi yang paling sering dipilih oleh pelanggan saat checkout.</div>
     </div>
-    <div class="insight-card" style="border-left-color: #8338EC;">
-        <div class="insight-label">⭐ Rata-rata Rating</div>
+    <div class="insight-card" style="border-left-color: #8338EC; background: linear-gradient(135deg, rgba(131, 56, 236, 0.08) 0%, rgba(255, 255, 255, 0.5) 100%);">
+        <div class="insight-label">Rata-rata Rating</div>
         <div class="insight-value">{rating_value}</div>
         <div class="insight-desc">Indikator kepuasan pelanggan secara keseluruhan terhadap produk dan layanan.</div>
     </div>
@@ -426,9 +442,9 @@ with col2:
 # ─── RECOMMENDATIONS SECTION ─────────────────────────────────────────────────
 st.html(f"""
 <div class="reco-card">
-    <div class="reco-title">🎯 Rekomendasi Strategis untuk Manager</div>
-    <div class="reco-item">💡 1. <strong>Fokus Ekspansi {top_cat}</strong>: Tingkatkan stok dan variasi produk pada kategori <strong>{top_cat}</strong> untuk mempertahankan kepemimpinan pangsa pasar karena terbukti menghasilkan omzet tertinggi ({top_cat_rev_str}).</div>
-    <div class="reco-item">💡 2. <strong>Evaluasi Kualitas Kategori {worst_cat}</strong>: Segera lakukan audit kontrol kualitas (QC) dan deskripsi ukuran/detail produk pada kategori <strong>{worst_cat}</strong> untuk menekan tingginya tingkat retur ({worst_cat_value}).</div>
-    <div class="reco-item">💡 3. <strong>Promosi Kolaborasi {top_pay}</strong>: Jalin kemitraan dengan penyedia pembayaran <strong>{top_pay}</strong> untuk memberikan promo diskon/cashback khusus guna meningkatkan konversi transaksi checkout pelanggan.</div>
+    <div class="reco-title">Rekomendasi Strategis untuk Manager</div>
+    <div class="reco-item">1. <strong>Fokus Ekspansi {top_cat}</strong>: Tingkatkan stok dan variasi produk pada kategori <strong>{top_cat}</strong> untuk mempertahankan kepemimpinan pangsa pasar karena terbukti menghasilkan omzet tertinggi ({top_cat_rev_str}).</div>
+    <div class="reco-item">2. <strong>Evaluasi Kualitas Kategori {worst_cat}</strong>: Segera lakukan audit kontrol kualitas (QC) dan deskripsi ukuran/detail produk pada kategori <strong>{worst_cat}</strong> untuk menekan tingginya tingkat retur ({worst_cat_value}).</div>
+    <div class="reco-item">3. <strong>Promosi Kolaborasi {top_pay}</strong>: Jalin kemitraan dengan penyedia pembayaran <strong>{top_pay}</strong> untuk memberikan promo diskon/cashback khusus guna meningkatkan konversi transaksi checkout pelanggan.</div>
 </div>
 """)

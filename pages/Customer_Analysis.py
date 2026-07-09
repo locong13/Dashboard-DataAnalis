@@ -50,13 +50,20 @@ html, body, [class*="css"] { font-family: 'Outfit', sans-serif; }
 
 /* ── KPI cards for top row ── */
 .customer-kpi-card {
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    border-radius: 12px;
-    padding: 1rem 1.5rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(240, 253, 244, 0.35) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 14px;
+    padding: 1.2rem 1.6rem;
+    box-shadow: 0 8px 32px 0 rgba(64, 145, 108, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.6);
     margin-bottom: 1rem;
     text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.customer-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px 0 rgba(64, 145, 108, 0.08);
 }
 .customer-kpi-label {
     font-size: 0.8rem;
@@ -98,15 +105,22 @@ section[data-testid="stMain"] { overflow-x: hidden !important; }
 
 /* ── KPI card inside sidebar ── */
 .kpi-card {
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    border-radius: 8px;
-    padding: 0.65rem 0.9rem;
-    margin-bottom: 0.45rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(240, 253, 244, 0.4) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    margin-bottom: 0.5rem;
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    box-shadow: 0 4px 15px 0 rgba(45, 106, 79, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px 0 rgba(45, 106, 79, 0.07);
 }
 .kpi-icon {
     font-size: 1.3rem;
