@@ -151,6 +151,9 @@ section[data-testid="stMain"] { overflow-x: hidden !important; }
     word-wrap: normal !important;
     direction: ltr !important;
     vertical-align: middle;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga' 1;
+    -webkit-font-smoothing: antialiased;
 }
 </style>
 """)

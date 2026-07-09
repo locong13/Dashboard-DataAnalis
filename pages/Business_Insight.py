@@ -179,6 +179,9 @@ section[data-testid="stMain"] { overflow-x: hidden !important; }
     word-wrap: normal !important;
     direction: ltr !important;
     vertical-align: middle;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga' 1;
+    -webkit-font-smoothing: antialiased;
 }
 </style>
 """)
@@ -228,7 +231,7 @@ with st.sidebar:
             selected_months = available_months
 
         # ── Rating – multiselect ──────────────────────────────────────────────
-        st.html('<p class="filter-heading">⭐ Rating</p>')
+        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">star</span> Rating</p>', unsafe_allow_html=True)
         selected_ratings = st.multiselect(
             label="Rating",
             options=["1 ⭐", "2 ⭐", "3 ⭐", "4 ⭐", "5 ⭐"],
