@@ -15,7 +15,7 @@ from utils.charts import (
 st.html("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
 
 html, body, [class*="css"] { font-family: 'Outfit', sans-serif; }
 
@@ -138,23 +138,7 @@ section[data-testid="stMain"] { overflow-x: hidden !important; }
     box-shadow: 0 2px 4px rgba(0,0,0,0.02);
 }
 
-.material-symbols-outlined {
-    font-family: 'Material Symbols Outlined' !important;
-    font-weight: normal !important;
-    font-style: normal !important;
-    font-size: 1.1rem;
-    line-height: 1 !important;
-    letter-spacing: normal !important;
-    text-transform: none !important;
-    display: inline-block !important;
-    white-space: nowrap !important;
-    word-wrap: normal !important;
-    direction: ltr !important;
-    vertical-align: middle;
-    -webkit-font-feature-settings: 'liga';
-    font-feature-settings: 'liga' 1;
-    -webkit-font-smoothing: antialiased;
-}
+
 </style>
 """)
 
@@ -166,7 +150,7 @@ with st.sidebar:
 
     if df is not None:
         # ── FILTER SECTION ────────────────────────────────────────────────────
-        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">filter_alt</span> Filter Data</p>', unsafe_allow_html=True)
+        st.markdown('<p class="filter-heading"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 6px; display: inline-block; color: #2D6A4F;"><path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5z"/></svg> Filter Data</p>', unsafe_allow_html=True)
 
         available_years  = sorted(df["year"].unique().tolist())
         months_ordered   = ["Januari","Februari","Maret","April","Mei","Juni",
@@ -178,7 +162,7 @@ with st.sidebar:
         available_cities = sorted(df["customer_city"].unique().tolist())
 
         # ── Tahun – pills ────────────────────────────────────────────────────
-        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">calendar_today</span> Tahun</p>', unsafe_allow_html=True)
+        st.markdown('<p class="filter-heading"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 6px; display: inline-block; color: #2D6A4F;"><path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1z"/><path d="M3.5 0a.5.5 0 0 1 .5-.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/></svg> Tahun</p>', unsafe_allow_html=True)
         selected_years = st.pills(
             label="Tahun",
             options=available_years,
@@ -190,7 +174,7 @@ with st.sidebar:
             selected_years = available_years
 
         # ── Bulan – multiselect ───────────────────────────────────────────────
-        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">date_range</span> Bulan</p>', unsafe_allow_html=True)
+        st.markdown('<p class="filter-heading"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 6px; display: inline-block; color: #2D6A4F;"><path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z"/><path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg> Bulan</p>', unsafe_allow_html=True)
         selected_months = st.multiselect(
             label="Bulan",
             options=available_months,
@@ -202,7 +186,7 @@ with st.sidebar:
             selected_months = available_months
 
         # ── Kota – multiselect ─────────────────────────────────────────────────
-        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">location_city</span> Kota</p>', unsafe_allow_html=True)
+        st.markdown('<p class="filter-heading"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 6px; display: inline-block; color: #2D6A4F;"><path d="M4 2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1zM4 5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1zM4 8.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1zM4 11.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1z"/><path d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V1zm11 0H3v14h3v-2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V15h3V1z"/></svg> Kota</p>', unsafe_allow_html=True)
         selected_cities = st.multiselect(
             label="Kota",
             options=available_cities,
@@ -215,7 +199,7 @@ with st.sidebar:
             selected_cities = available_cities
 
         # ── Kategori – multiselect ─────────────────────────────────────────────
-        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">sell</span> Kategori</p>', unsafe_allow_html=True)
+        st.markdown('<p class="filter-heading"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 6px; display: inline-block; color: #2D6A4F;"><path d="M6 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm-1 0a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0z"/><path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1H2zm4 3.586-1.13 1.13c-.195.195-.512.195-.707 0L2.3 3.85c-.195-.195-.195-.512 0-.707L3.43 2.01c.195-.195.512-.195.707 0L5.3 3.15c.195.195.195.512 0 .707z"/></svg> Kategori</p>', unsafe_allow_html=True)
         selected_cats = st.multiselect(
             label="Kategori",
             options=available_cats,
@@ -228,7 +212,7 @@ with st.sidebar:
             selected_cats = available_cats
 
         # ── Payment – multiselect ──────────────────────────────────────────────
-        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">payments</span> Payment</p>', unsafe_allow_html=True)
+        st.markdown('<p class="filter-heading"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 6px; display: inline-block; color: #2D6A4F;"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v1h14V4a1 1 0 0 0-1-1H2zm13 4H1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7z"/><path d="M2 10a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-1z"/></svg> Payment</p>', unsafe_allow_html=True)
         selected_pays = st.multiselect(
             label="Payment",
             options=available_pays,
@@ -252,7 +236,7 @@ with st.sidebar:
 
         # ── KPI METRICS SECTION ───────────────────────────────────────────────
         st.html('<hr class="sb-divider">')
-        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">analytics</span> Key Metrics</p>', unsafe_allow_html=True)
+        st.markdown('<p class="filter-heading"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle; margin-right: 6px; display: inline-block; color: #2D6A4F;"><path d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z"/></svg> Key Metrics</p>', unsafe_allow_html=True)
 
         if not filtered_df.empty:
             m = calculate_dashboard_metrics(filtered_df)
@@ -264,10 +248,19 @@ with st.sidebar:
                 ("assignment_return", "Return",   m["return_rate"]),
                 ("local_shipping", "Delivery", m["delivery_time"]),
             ]
+            kpi_svgs = {
+                "payments": '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#2D6A4F" viewBox="0 0 16 16" style="flex-shrink:0;"><path d="M12.136.326A1.5 1.5 0 0 1 14 1.78V3h.5A1.5 1.5 0 0 1 16 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 13.5v-9a1.5 1.5 0 0 1 1.432-1.499L12.136.326zM5.562 3H13V1.78a.5.5 0 0 0-.621-.484L5.562 3zM1.5 4a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-13z"/></svg>',
+                "shopping_cart": '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#2D6A4F" viewBox="0 0 16 16" style="flex-shrink:0;"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401H4.89l-.26 1.341a.25.25 0 0 0 .248.279h9.8a.5.5 0 0 1 0 1h-9.8a1.25 1.25 0 0 1-1.227-1.501L5.25 9.57l-.396-2.043L3.89 3H.5a.5.5 0 0 1-.5-.5zM11.5 11a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>',
+                "inventory_2": '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#2D6A4F" viewBox="0 0 16 16" style="flex-shrink:0;"><path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2l-2.218-.887zm3.564 1.426L5.596 5 8 5.961 14.154 3.5l-2.404-.961zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.24v7.922l6.5 2.6zM1.494 3.155A.5.5 0 0 1 2 3h12a.5.5 0 0 1 .494.314l.006.013-6.5 2.6-6.5-2.6.006-.013z"/></svg>',
+                "star": '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#2D6A4F" viewBox="0 0 16 16" style="flex-shrink:0;"><path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/></svg>',
+                "assignment_return": '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#2D6A4F" viewBox="0 0 16 16" style="flex-shrink:0;"><path fill-rule="evenodd" d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z"/></svg>',
+                "local_shipping": '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#2D6A4F" viewBox="0 0 16 16" style="flex-shrink:0;"><path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5v-7zm1.294 7.456A1.999 1.999 0 0 1 4.732 11h5.536a2.01 2.01 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456zM12 10a2 2 0 0 1 1.732-1H12v1zm2.394-3a.5.5 0 0 0-.39-.192H12v1.5h2.394V7zM5 12a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>'
+            }
             for icon, label, value in kpis:
+                svg_img = kpi_svgs.get(icon, '')
                 st.markdown(f"""
                 <div class="kpi-card">
-                    <span class="material-symbols-outlined kpi-icon">{icon}</span>
+                    <div class="kpi-icon" style="display:flex; align-items:center; justify-content:center;">{svg_img}</div>
                     <div class="kpi-info">
                         <span class="kpi-label">{label}</span>
                         <span class="kpi-value">{value}</span>
