@@ -15,6 +15,7 @@ from utils.charts import (
 st.html("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
 
 html, body, [class*="css"] { font-family: 'Outfit', sans-serif; }
 
@@ -37,6 +38,9 @@ html, body, [class*="css"] { font-family: 'Outfit', sans-serif; }
     letter-spacing: 1px;
     margin-top: 0.8rem;
     margin-bottom: 0.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
 }
 
 /* ── Sidebar divider ── */
@@ -58,7 +62,14 @@ html, body, [class*="css"] { font-family: 'Outfit', sans-serif; }
     gap: 0.65rem;
     box-shadow: 0 1px 3px rgba(0,0,0,0.02);
 }
-.kpi-icon { font-size: 1.2rem; flex-shrink: 0; }
+.kpi-icon {
+    font-size: 1.3rem;
+    color: #2D6A4F;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
 .kpi-info { display: flex; flex-direction: column; min-width: 0; }
 .kpi-label {
     font-size: 0.62rem;
@@ -126,6 +137,21 @@ section[data-testid="stMain"] { overflow-x: hidden !important; }
     font-size: 0.85rem;
     box-shadow: 0 2px 4px rgba(0,0,0,0.02);
 }
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    font-size: 1.1rem;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    display: inline-block !important;
+    white-space: nowrap !important;
+    word-wrap: normal !important;
+    direction: ltr !important;
+    vertical-align: middle;
+}
 </style>
 """)
 
@@ -134,16 +160,10 @@ df = load_data("data/shopnesia_clean1.csv")
 
 # ─── SIDEBAR ─────────────────────────────────────────────────────────────────
 with st.sidebar:
-    # ── Logo only (at the very top, no text below, compact size) ─────────────
-    try:
-        st.image("assets/logo.png", width=120)
-    except Exception:
-        pass
-    st.html('<hr class="sb-divider">')
 
     if df is not None:
         # ── FILTER SECTION ────────────────────────────────────────────────────
-        st.html('<p class="filter-heading">🔍 Filter Data</p>')
+        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">filter_alt</span> Filter Data</p>', unsafe_allow_html=True)
 
         available_years  = sorted(df["year"].unique().tolist())
         months_ordered   = ["Januari","Februari","Maret","April","Mei","Juni",
@@ -155,7 +175,7 @@ with st.sidebar:
         available_cities = sorted(df["customer_city"].unique().tolist())
 
         # ── Tahun – pills ────────────────────────────────────────────────────
-        st.html('<p class="filter-heading">📅 Tahun</p>')
+        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">calendar_today</span> Tahun</p>', unsafe_allow_html=True)
         selected_years = st.pills(
             label="Tahun",
             options=available_years,
@@ -167,7 +187,7 @@ with st.sidebar:
             selected_years = available_years
 
         # ── Bulan – multiselect ───────────────────────────────────────────────
-        st.html('<p class="filter-heading">🗓️ Bulan</p>')
+        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">date_range</span> Bulan</p>', unsafe_allow_html=True)
         selected_months = st.multiselect(
             label="Bulan",
             options=available_months,
@@ -179,7 +199,7 @@ with st.sidebar:
             selected_months = available_months
 
         # ── Kota – multiselect ─────────────────────────────────────────────────
-        st.html('<p class="filter-heading">🏙️ Kota</p>')
+        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">location_city</span> Kota</p>', unsafe_allow_html=True)
         selected_cities = st.multiselect(
             label="Kota",
             options=available_cities,
@@ -192,7 +212,7 @@ with st.sidebar:
             selected_cities = available_cities
 
         # ── Kategori – multiselect ─────────────────────────────────────────────
-        st.html('<p class="filter-heading">🏷️ Kategori</p>')
+        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">sell</span> Kategori</p>', unsafe_allow_html=True)
         selected_cats = st.multiselect(
             label="Kategori",
             options=available_cats,
@@ -205,7 +225,7 @@ with st.sidebar:
             selected_cats = available_cats
 
         # ── Payment – multiselect ──────────────────────────────────────────────
-        st.html('<p class="filter-heading">💳 Payment</p>')
+        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">payments</span> Payment</p>', unsafe_allow_html=True)
         selected_pays = st.multiselect(
             label="Payment",
             options=available_pays,
@@ -229,27 +249,27 @@ with st.sidebar:
 
         # ── KPI METRICS SECTION ───────────────────────────────────────────────
         st.html('<hr class="sb-divider">')
-        st.html('<p class="filter-heading">📊 Key Metrics</p>')
+        st.markdown('<p class="filter-heading"><span class="material-symbols-outlined">analytics</span> Key Metrics</p>', unsafe_allow_html=True)
 
         if not filtered_df.empty:
             m = calculate_dashboard_metrics(filtered_df)
             kpis = [
-                ("💰", "Revenue",  m["revenue"]),
-                ("🛒", "Orders",   m["orders"]),
-                ("📦", "Quantity", m["quantity"]),
-                ("⭐", "Rating",   m["rating"]),
-                ("↩️", "Return",   m["return_rate"]),
-                ("🚚", "Delivery", m["delivery_time"]),
+                ("payments", "Revenue",  m["revenue"]),
+                ("shopping_cart", "Orders",   m["orders"]),
+                ("inventory_2", "Quantity", m["quantity"]),
+                ("star", "Rating",   m["rating"]),
+                ("assignment_return", "Return",   m["return_rate"]),
+                ("local_shipping", "Delivery", m["delivery_time"]),
             ]
             for icon, label, value in kpis:
-                st.html(f"""
+                st.markdown(f"""
                 <div class="kpi-card">
-                    <span class="kpi-icon">{icon}</span>
+                    <span class="material-symbols-outlined kpi-icon">{icon}</span>
                     <div class="kpi-info">
                         <span class="kpi-label">{label}</span>
                         <span class="kpi-value">{value}</span>
                     </div>
-                </div>""")
+                </div>""", unsafe_allow_html=True)
         else:
             st.warning("Tidak ada data untuk filter ini.")
     else:
