@@ -260,7 +260,9 @@ st.html('<div class="main-title">SHOPNESIA BUSINESS DASHBOARD</div>')
 
 # ─── Intro Box / Purpose Banner ──────────────────────────────────────────────
 st.html("""
-
+<div class="intro-box">
+    Dashboard interaktif untuk memantau metrik performa bisnis, penjualan, produk, dan analisis pelanggan. Gunakan filter di sidebar untuk menyaring data.
+</div>
 """)
 
 if df is None:
